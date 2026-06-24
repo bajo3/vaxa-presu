@@ -55,20 +55,108 @@ button {
 }
 
 .brand-bar {
-  display: flex;
-  align-items: center;
-  gap: 18px;
+  display: block;
   padding: 22px;
   border-bottom: 1px solid #e4ede7;
   background: #fbfdfc;
 }
 
-.brand-bar img {
-  width: 102px;
+.company-identity {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.company-identity img {
+  display: block;
+  width: 100%;
   height: auto;
 }
 
-.brand-bar span,
+.company-details {
+  min-width: 0;
+}
+
+.company-activities {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.company-activities li {
+  position: relative;
+  color: #24362e;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  padding-left: 13px;
+}
+
+.company-activities li::before {
+  position: absolute;
+  top: 0.48em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #0a6b4d;
+  content: "";
+}
+
+.company-contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 14px;
+  margin-top: 10px;
+  border-top: 1px solid #dce8e2;
+  color: #53655c;
+  font-size: 12px;
+  padding-top: 9px;
+}
+
+.company-contact strong {
+  color: #10271e;
+}
+
+.generator-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin: 18px 22px 0;
+  border: 1px solid #cbdad3;
+  border-radius: 8px;
+  background: #edf4f0;
+  padding: 4px;
+}
+
+.generator-tab {
+  min-height: 48px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #52645b;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 8px 12px;
+}
+
+.generator-tab.is-active {
+  background: #ffffff;
+  color: #075e43;
+  box-shadow: 0 2px 8px rgba(26, 44, 37, 0.1);
+}
+
+.active-generator-title {
+  margin: 14px 22px 0;
+  border-left: 4px solid #0a6b4d;
+  background: #f5faf7;
+  padding: 12px 14px;
+}
+
+.active-generator-title span,
 .preview-toolbar span,
 .doc-meta span,
 .client-card span,
@@ -83,11 +171,17 @@ button {
   text-transform: uppercase;
 }
 
-.brand-bar strong,
+.active-generator-title strong,
 .preview-toolbar strong {
   display: block;
   color: #10271e;
   font-size: 20px;
+}
+
+.active-generator-title strong {
+  margin-top: 3px;
+  font-size: 16px;
+  line-height: 1.3;
 }
 
 .form-grid {
@@ -153,8 +247,9 @@ textarea:focus {
 
 .item-row {
   display: grid;
-  grid-template-columns: 1fr 96px 150px;
+  grid-template-columns: 1fr 96px 150px 44px;
   gap: 10px;
+  align-items: end;
 }
 
 .switch-row {
@@ -192,6 +287,8 @@ textarea:focus {
 
 .upload-zone svg,
 .primary-button svg,
+.secondary-button svg,
+.icon-button svg,
 .photo-chip svg {
   width: 18px;
   height: 18px;
@@ -279,6 +376,35 @@ textarea:focus {
   padding: 0 16px;
 }
 
+.secondary-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #b8d0c5;
+  border-radius: 8px;
+  background: #f4faf7;
+  color: #0f5b42;
+  font-weight: 800;
+  padding: 0 16px;
+}
+
+.secondary-button:hover {
+  background: #eaf5ef;
+}
+
+.icon-button {
+  display: grid;
+  width: 44px;
+  height: 52px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: #fbe9e9;
+  color: #a62626;
+}
+
 .primary-button:hover {
   background: #075e43;
 }
@@ -317,6 +443,55 @@ textarea:focus {
   height: 10px;
   background: linear-gradient(90deg, #0a6b4d 0 58%, #c53c59 58% 100%);
   content: "";
+}
+
+.doc-company-header {
+  margin-bottom: 18px;
+  border-bottom: 1px solid #dce8e2;
+  padding-bottom: 10px;
+}
+
+.doc-company-header time {
+  display: block;
+  margin-top: 7px;
+  color: #66756e;
+  font-size: 11px;
+  text-align: right;
+  text-transform: capitalize;
+}
+
+.document-company {
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 13px;
+}
+
+.document-company .company-activities {
+  gap: 2px;
+}
+
+.document-company .company-activities li {
+  font-size: 10px;
+  line-height: 1.25;
+  padding-left: 10px;
+}
+
+.document-company .company-activities li::before {
+  top: 0.42em;
+  width: 4px;
+  height: 4px;
+}
+
+.document-company .company-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 6px;
+  font-size: 9.5px;
+  padding-top: 6px;
+}
+
+.doc-company-header.compact {
+  margin-bottom: 20px;
 }
 
 .doc-header {
@@ -405,8 +580,57 @@ textarea:focus {
 .hero-section h1 {
   margin: 5px 0 8px;
   color: #10271e;
-  font-size: 30px;
+  font-size: 27px;
   line-height: 1.1;
+}
+
+.document-photos {
+  margin: -8px 0 20px;
+}
+
+.document-photos > span {
+  display: block;
+  margin-bottom: 8px;
+  color: #677a70;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.document-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+}
+
+.document-photo-grid figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #dce8e2;
+  border-radius: 8px;
+  background: #f7fbf9;
+}
+
+.document-photo-grid img {
+  display: block;
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+}
+
+.document-photo-grid figcaption {
+  color: #4d5f56;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 6px 8px;
+  text-transform: uppercase;
+}
+
+.underline-emphasis {
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
 }
 
 .highlight-box {
@@ -534,39 +758,6 @@ textarea:focus {
   padding-top: 12px;
 }
 
-.photo-page {
-  min-height: 1123px;
-}
-
-.photo-grid-doc {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-}
-
-.photo-grid-doc figure {
-  margin: 0;
-  border: 1px solid #dce8e2;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #f7fbf9;
-}
-
-.photo-grid-doc img {
-  display: block;
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-}
-
-.photo-grid-doc figcaption {
-  color: #4d5f56;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 10px 12px;
-  text-transform: uppercase;
-}
-
 .exporting .editor-panel,
 .exporting .preview-toolbar {
   visibility: hidden;
@@ -619,6 +810,10 @@ textarea:focus {
   }
 
   .item-row {
+    grid-template-columns: 1fr;
+  }
+
+  .company-contact {
     grid-template-columns: 1fr;
   }
 

@@ -758,6 +758,22 @@ textarea:focus {
   padding-top: 12px;
 }
 
+.app-credit {
+  margin: 0;
+  padding: 0 22px 18px;
+  color: #677a70;
+  font-size: 11px;
+}
+
+.app-credit a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-credit a:hover {
+  text-decoration: underline;
+}
+
 .exporting .editor-panel,
 .exporting .preview-toolbar {
   visibility: hidden;

@@ -253,6 +253,10 @@ function renderApp() {
         </div>
 
         ${renderForm()}
+
+        <p class="app-credit">
+          Desarrollado por <a href="https://www.nodvanta.com" target="_blank" rel="noopener noreferrer">Nodvanta</a>
+        </p>
       </section>
 
       <section class="preview-panel" aria-label="Vista previa del presupuesto">
